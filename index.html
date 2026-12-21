@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Үнсіз қалма</title>
+<meta name="claude:search" content="«Үнсіз қалма» – оқушылар арасындағы құқықбұзушылықтың алдын алуға арналған қазақ тіліндегі веб-платформа. Оқушы 8 квесттегі 56 жағдаятта шешім қабылдап, ұпай мен белгі жинайды, анонимді хабарлама жібереді, ал дабыл батырмасы 102, 112, 111 нөмірлеріне бірден қоңырау шалуға мүмкіндік береді. Терең көк, көгілдір-жасыл және алтын түсті заманауи мобильді дизайн, мектеп психологына арналған панелі бар. Құқықтық білім квесті, мектеп жобасы, хакатон прототипі.">
+<meta name="description" content="Білесің бе? Енді әрекет ет. Оқушыларға арналған құқықтық квест, анонимді хабарлау және көмек нөмірлері.">
+<meta name="theme-color" content="#0F1B3D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#app">Негізгі мазмұнға өту</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#home" aria-label="Үнсіз қалма – басты бет">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>ҮНСІЗ ҚАЛМА</span>
+    </a>
+    <nav class="nav" aria-label="Негізгі мәзір">
+      <a href="#home" data-nav="home">Басты</a>
+      <a href="#bil" data-nav="bil">Біл</a>
+      <a href="#qorgan" data-nav="qorgan">Қорған</a>
+      <a href="#habarla" data-nav="habarla">Хабарла</a>
+      <a href="#reiting" data-nav="reiting">Рейтинг</a>
+      <a href="#psiholog" data-nav="psiholog">Психолог</a>
+    </nav>
+    <button class="me-chip" id="meChip" type="button"></button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+  <section class="wrap loading"><p>Жүктелуде…</p></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-main">Үнсіз қалма · Мұхтар Әуезов атындағы мектеп-лицей, Меркі ауданы · 2026</p>
+    <p class="foot-links">
+      <a href="#status">Хабарымның мәртебесі</a>
+      <a href="#psiholog">Психолог панелі</a>
+      <a href="#sertifikat">Сертификат</a>
+    </p>
+    <p class="foot-tel">Қауіп төнсе: <a href="tel:102">102</a> · <a href="tel:112">112</a> · <a href="tel:111">111</a></p>
+  </div>
+</footer>
+
+<!-- Төменгі мобильді мәзір -->
+<nav class="tabbar" aria-label="Мобильді мәзір">
+  <a href="#home" data-nav="home"><i data-i="house"></i><span>Басты</span></a>
+  <a href="#bil" data-nav="bil"><i data-i="map"></i><span>Біл</span></a>
+  <a href="#qorgan" data-nav="qorgan"><i data-i="shield"></i><span>Қорған</span></a>
+  <a href="#habarla" data-nav="habarla"><i data-i="message-square-warning"></i><span>Хабарла</span></a>
+  <a href="#reiting" data-nav="reiting"><i data-i="trophy"></i><span>Рейтинг</span></a>
+</nav>
+
+<!-- ДАБЫЛ батырмасы -->
+<button class="sos" id="sosBtn" type="button" aria-haspopup="dialog" aria-controls="sos">
+  <i data-i="siren"></i><span>ДАБЫЛ</span>
+</button>
+
+<div class="sos-screen" id="sos" role="dialog" aria-modal="true" aria-labelledby="sosTitle" hidden>
+  <div class="sos-in">
+    <button class="sos-close" id="sosClose" type="button" aria-label="Жабу"><i data-i="x"></i></button>
+    <h2 id="sosTitle">Қауіп төніп тұрса – бірден қоңырау шал!</h2>
+    <div class="sos-calls">
+      <a class="call c102" href="tel:102"><b>102</b><span>Полиция</span><i data-i="phone"></i></a>
+      <a class="call c112" href="tel:112"><b>112</b><span>Құтқару қызметі</span><i data-i="phone"></i></a>
+      <a class="call c111" href="tel:111"><b>111</b><span>Балаларға көмек</span><i data-i="phone"></i></a>
+    </div>
+    <p class="sos-hint">Батырма жұмыс істемесе, нөмірді өзің тер: <b>102</b>, <b>112</b> немесе <b>111</b>.</p>
+
+    <div class="sos-psy" id="sosPsy">
+      <button class="btn ghost-light" id="sosPsyOpen" type="button"><i data-i="send"></i> Мектеп психологына жедел хабар жіберу</button>
+      <form id="sosForm" hidden>
+        <label for="sosPlace">Қайдасың?</label>
+        <input id="sosPlace" name="sosPlace" maxlength="80" placeholder="Мысалы: мектеп ауласы, 2-қабат дәліз">
+        <label for="sosText">Не болып жатыр? (міндетті емес)</label>
+        <textarea id="sosText" name="sosText" rows="2" maxlength="300"></textarea>
+        <button class="btn light" type="submit">Психологқа жіберу</button>
+      </form>
+      <div id="sosDone" hidden></div>
+    </div>
+    <p class="sos-warn"><i data-i="triangle-alert"></i> Сайтқа жіберілген хабар полицияға қоңырау шалуды алмастырмайды.</p>
+  </div>
+</div>
+
+<!-- Кіру терезесі -->
+<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+  <form class="modal-card" id="loginForm">
+    <button class="m-close" type="button" data-close aria-label="Жабу"><i data-i="x"></i></button>
+    <h2 id="loginTitle">Квестке қош келдің!</h2>
+    <p>Ұпайың рейтингке түсуі үшін атыңды және сыныбыңды жаз.</p>
+    <label for="lgName">Аты-жөнің</label>
+    <input id="lgName" name="lgName" required maxlength="40" autocomplete="name" placeholder="Мысалы: Айдар Серікұлы">
+    <label for="lgCls">Сыныбың</label>
+    <input id="lgCls" name="lgCls" required maxlength="12" placeholder="Мысалы: 7 «А»">
+    <button class="btn primary wide" type="submit">Бастау</button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="js/icons.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
